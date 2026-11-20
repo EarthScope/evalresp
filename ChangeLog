@@ -1,3 +1,10 @@
+Unreleased
+
+	2026-11-20
+
+	* Skip drafting a release from a version tag when a release for that tag
+	already exists.
+
 Version 5.1.0
 
 	2026-11-08

@@ -45,5 +45,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Drafts are included in the listing; skip if any release has this tag.
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate \
+            --jq '.[] | select(.tag_name == env.GITHUB_REF_NAME) | .html_url')
+          if [ -n "$existing" ]; then
+            echo "::notice::Release for $GITHUB_REF_NAME already exists, not creating another: $existing"
+            exit 0
+          fi
           gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
             --title "evalresp ${GITHUB_REF_NAME#v}" --notes-file notes.txt
